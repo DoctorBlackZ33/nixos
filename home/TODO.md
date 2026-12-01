@@ -1,0 +1,2 @@
+- [ ] add users/ with one folder per user that contains actual settings
+- [ ] decide whether to write config inline in nix or whether to write it in files and import them and how (flake-parts or files in module?)

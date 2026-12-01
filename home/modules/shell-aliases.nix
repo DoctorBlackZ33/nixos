@@ -13,6 +13,7 @@ in
       programs.fish.shellAliases = {
         ll = "ls -lah";
         la = "ls -A";
+        lg = "lazygit";
       };
     });
-}
+} 

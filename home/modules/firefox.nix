@@ -67,6 +67,7 @@ in
 
   config = lib.mkIf cfg.enable {
     #currently nixos module, dont like homemanager, needs hjem translation and custom wrapper. keep it close to the pkgs
+    # maybe i should do homemanger as this is a homeMod, hjem seems to be a pain
     packages = lib.optional (cfg.package != null) cfg.package;
     programs.firefox = {
       AppAutoUpdate = cfg.AppAutoUpdate;
