@@ -1,0 +1,1 @@
+- [ ] add config templates for settings here that are specific to device type.
