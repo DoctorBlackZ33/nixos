@@ -17,17 +17,17 @@ in {
 
     module-set = {
       imports = [
-        modules.firefox
-        modules.fish
-        modules.gh
-        modules.git
-        modules.home-manager
-        modules.hyprland
-        modules.lazygit
-        modules.nvf
-        modules.shell-aliases
-        modules.yazi
-        modules.zoxide
+        modules.homeMod-firefox
+        modules.homeMod-fish
+        modules.homeMod-gh
+        modules.homeMod-git
+        modules.homeMod-home-manager
+        modules.homeMod-hyprland
+        modules.homeMod-lazygit
+        modules.homeMod-nvf
+        modules.homeMod-shell-aliases
+        modules.homeMod-yazi
+        modules.homeMod-zoxide
       ];
     };
   };
