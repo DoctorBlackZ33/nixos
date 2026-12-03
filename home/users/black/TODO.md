@@ -1,0 +1,1 @@
+- [ ] move homes to their own file as soon as they get big and if they get huge move them to folders to keep things organized
