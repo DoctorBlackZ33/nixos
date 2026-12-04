@@ -42,10 +42,12 @@
     #mkFlake returns an attribute set which contains things like nixosConfiguration as long as its declared somewhere in the imports.
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
+        inputs.flake-parts.flakeModules.modules
+        inputs.home-manager.flakeModules.home-manager
         ./system/modules/flake-module.nix
         ./system/hosts/flake-module.nix
         ./system/accounts/flake-module.nix
-        ./deployments/flake-modules.nix
+        ./deployments/flake-module.nix
       ];
     };
 }

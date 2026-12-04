@@ -1,5 +1,5 @@
 { ... }:
 {
-  myHome.fish.enable = true;
-  myHome.kitty.enable = true;
+  homeMod.fish.enable = true;
+  homeMod.kitty.enable = true;
 }

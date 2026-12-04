@@ -1,6 +1,6 @@
 { ... }:
 {
-  myHome.firefox.enable = true;
-  myHome.hyprland.enable = true;
-  myHome.kitty.enable = true;
+  homeMod.firefox.enable = true;
+  homeMod.hyprland.enable = true;
+  homeMod.kitty.enable = true;
 }

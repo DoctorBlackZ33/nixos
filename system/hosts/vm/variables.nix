@@ -9,6 +9,6 @@
     WLR_NO_HARDWARE_CURSORS = "1";
   };
 
-  networking.hostName = "nixos-desktop";
+  nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "26.05";
 }

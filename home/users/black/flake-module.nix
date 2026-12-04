@@ -18,9 +18,9 @@ in {
 
     preferences-black = {
       imports = [
-        modules.profile-base
-        modules.profile-cli
-        modules.profile-desktop
+        modules.homeProf-base
+        modules.homeProf-cli
+        modules.homeProf-desktop
       ];
 
       programs.git.settings = {
