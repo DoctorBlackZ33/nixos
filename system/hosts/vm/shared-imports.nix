@@ -1,7 +1,4 @@
-{ config, ... }:
-let
-  modules = config.flake.modules.nixos;
-in 
+{ modules, ... }:
 {
   imports = [
     modules.sysMod-nix-settings

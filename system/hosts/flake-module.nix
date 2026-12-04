@@ -5,11 +5,11 @@ in
 {
   flake.modules.nixos = {
     sysHost-devVM = {
-      import = [
-        ./vm/shared-imports.nix
+      imports = [
+        (import ./vm/shared-imports.nix { inherit modules; })
         ./vm/variables.nix
         ./vm/hardware.nix 
-        modules.sysProf-default
+        modules.sysProf-defaults
       ];
     };
   };

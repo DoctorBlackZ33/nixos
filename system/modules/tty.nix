@@ -30,7 +30,7 @@ in
     defaultLocale = lib.mkOption {
       type = lib.types.str;
       default = "en_US.UTF-8";
-      description = "Sets the default locale, for adding additional locales see sysMod.tty.additionalLocales for adding alternative locales";
+      description = "Sets the default locale. Use sysMod.tty.extraLocales to add other locales.";
     };
     
     extraLocales = lib.mkOption {
@@ -56,7 +56,7 @@ in
     
     time.timeZone = cfg.timeZone;
     i18n.defaultLocale = cfg.defaultLocale;
-    i18n.additionalLocales = cfg.additionalLocales;
+    i18n.extraLocales = cfg.extraLocales;
     console.useXkbConfig = true;
     
     services.greetd = lib.mkIf (cfg.greeter == "greetd") {

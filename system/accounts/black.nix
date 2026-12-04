@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  programs.fish.enable = true; # fish activation needs to get out of here, thats ugly
   users.mutableUsers = false;
   users.users.black = {
     isNormalUser = true;

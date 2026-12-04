@@ -1,0 +1,1 @@
+- [ ] remove the defaults.nix, its stupid, defaults should live in the modules as default options, this is just here because some things dont have a module right now, remove as soon as everything is moved out

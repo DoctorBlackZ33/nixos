@@ -44,10 +44,14 @@
       imports = [
         inputs.flake-parts.flakeModules.modules
         inputs.home-manager.flakeModules.home-manager
+        ./deployments/flake-module.nix
         ./system/modules/flake-module.nix
         ./system/hosts/flake-module.nix
         ./system/accounts/flake-module.nix
-        ./deployments/flake-module.nix
+        ./system/profiles/flake-module.nix
+        ./home/users/black/flake-module.nix
+        ./home/modules/flake-module.nix
+        ./home/profiles/flake-module.nix
       ];
     };
 }
