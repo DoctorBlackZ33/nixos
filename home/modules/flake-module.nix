@@ -3,6 +3,7 @@ let
   modules = config.flake.modules.homeManager;
 in {
   flake.modules.homeManager = {
+    homeMod-direnv = ./direnv.nix;
     homeMod-firefox = ./firefox.nix;
     homeMod-fish = ./fish.nix;
     homeMod-gh = ./gh.nix;
@@ -21,6 +22,7 @@ in {
 
     module-set = {
       imports = [
+        modules.homeMod-direnv
         modules.homeMod-firefox
         modules.homeMod-fish
         modules.homeMod-gh

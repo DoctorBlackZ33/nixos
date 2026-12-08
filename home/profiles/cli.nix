@@ -1,5 +1,6 @@
 { ... }:
 {
+  homeMod.direnv.enable = true;
   homeMod.fish.enable = true;
   homeMod.gh.enable = true;
   homeMod.git.enable = true;
