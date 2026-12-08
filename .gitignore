@@ -1,0 +1,3 @@
+# build output links, never commit these
+result
+result-*

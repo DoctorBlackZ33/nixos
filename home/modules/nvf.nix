@@ -14,7 +14,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.nvf = {
       enable = true;
-      defaultEditor = false;
+      defaultEditor = true;
       settings.vim = {
         extraPackages = [ pkgs.statix ];
         # Keep the leader visible and predictable before lazy plugins load.

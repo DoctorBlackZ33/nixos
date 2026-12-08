@@ -1,3 +1,4 @@
 - [ ] Hyprland and the like need a settings renderer, take experimental as an example and implement a generic renderer for the type that resolves in order so i can composit arbitrary sections with a section type in order
 - [ ] once done with the custom renderer start rewriting program segments i use often to hjem and keep complicated things (grrrrrr firefox) in home manager, translate all nixos moduels
 - [ ] Do the same as hyprland for shell aliases, move them to the module owning them and write them to fish
+- [ ] Find a way to check if something is enabled to set options from another module for example shell aliases need to check which shell is used to apply the correct keys (blanket applying probably isn't the solution?)

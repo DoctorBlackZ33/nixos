@@ -4,6 +4,7 @@
   homeMod.gh.enable = true;
   homeMod.git.enable = true;
   homeMod.lazygit.enable = true;
+  homeMod.nh.enable = true;
   homeMod.nvf.enable = true;
   homeMod.yazi.enable = true;
   homeMod.zoxide.enable = true;

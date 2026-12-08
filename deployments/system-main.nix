@@ -10,7 +10,6 @@ in {
         modules.sysAcc-black
       ];
     };
-    networking.hostName = "dev-vm-frfr-pilot-test";
   };
 }
 

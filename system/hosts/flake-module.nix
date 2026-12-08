@@ -11,6 +11,7 @@ in
         ./vm/hardware.nix 
         modules.sysProf-defaults
       ];
+      networking.hostName = "dev-vm-frfr-pilot-test";
     };
   };
 }

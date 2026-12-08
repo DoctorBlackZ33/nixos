@@ -11,6 +11,7 @@ in {
     homeMod-hyprland = ./hyprland.nix;
     homeMod-kitty = ./kitty.nix;
     homeMod-lazygit = ./lazygit.nix;
+    homeMod-nh = ./nh.nix;
     homeMod-nvf = {
       imports = [ inputs.nvf.homeModules.default ./nvf.nix ];
     };
@@ -28,6 +29,7 @@ in {
         modules.homeMod-hyprland
         modules.homeMod-kitty
         modules.homeMod-lazygit
+        modules.homeMod-nh
         modules.homeMod-nvf
         modules.homeMod-shell-aliases
         modules.homeMod-yazi

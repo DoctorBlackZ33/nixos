@@ -24,7 +24,7 @@ in
   config = lib.mkIf cfg.enable { 
     programs.zoxide = {
       enable = true;
-      options = [ "--no-cmd" ];
+      options = cfg.options;
     } // (lib.optionalAttrs fish.enable {
       enableFishIntegration = cfg.shellIntegration;
     });
