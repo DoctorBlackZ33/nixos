@@ -10,6 +10,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.enable = true;
+    programs.lazygit.enable = true;
   };
 }

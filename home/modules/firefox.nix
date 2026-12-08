@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 let
   inherit (lib) mkOption types;
-  cfg = config.firefox;
+  cfg = config.homeMod.firefox;
 in
 {
-  options.firefox = {
+  options.homeMod.firefox = {
     enable = lib.mkEnableOption "the Firefox user configuration";
     package = lib.mkPackageOption pkgs "firefox" { nullable = true; };
     #TODO: add settings and sections if userChrome.css is wanted
@@ -66,28 +66,31 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    #currently nixos module, dont like homemanager, needs hjem translation and custom wrapper. keep it close to the pkgs
-    # maybe i should do homemanger as this is a homeMod, hjem seems to be a pain
-    packages = lib.optional (cfg.package != null) cfg.package;
     programs.firefox = {
-      AppAutoUpdate = cfg.AppAutoUpdate;
-      BackgroundAppUpdate = cfg.BackgroundAppUpdate;
-      DisableTelemetry = cfg.DisableTelemetry;
-      HardwareAcceleration = cfg.HardwareAcceleration;
-      
-      ExtensionSettings = let
-        moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
-      in (lib.concatMapAttrs (key: value: {
-        ${value.id} = {
-          install_url = moz value.name;
-          installation_mode = "force_installed";
-          updates_disabled = true;
-        };
-      }) cfg.Extensions) // { "*".installation_mode = "blocked"; };
-      
-      "3rdparty".Extensions = lib.concatMapAttrs (key: value: {
-        ${value.id} = value.configuration;
-      }) cfg.Extensions;
+      enable = true;
+      package = cfg.package;
+
+      # Firefox enterprise policies; the wrapper turns this into policies.json
+      policies = {
+        AppAutoUpdate = cfg.AppAutoUpdate;
+        BackgroundAppUpdate = cfg.BackgroundAppUpdate;
+        DisableTelemetry = cfg.DisableTelemetry;
+        HardwareAcceleration = cfg.HardwareAcceleration;
+
+        ExtensionSettings = let
+          moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
+        in (lib.concatMapAttrs (key: value: {
+          ${value.id} = {
+            install_url = moz value.name;
+            installation_mode = "force_installed";
+            updates_disabled = true;
+          };
+        }) cfg.Extensions) // { "*".installation_mode = "blocked"; };
+
+        "3rdparty".Extensions = lib.concatMapAttrs (key: value: {
+          ${value.id} = value.configuration;
+        }) cfg.Extensions;
+      };
 
       profiles.default.search = {
         force = true;

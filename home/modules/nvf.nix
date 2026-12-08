@@ -3,9 +3,9 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.myHome.nvf;
+  cfg = config.homeMod.nvf;
 in {
-  options.myHome.nvf.enable = lib.mkOption {
+  options.homeMod.nvf.enable = lib.mkOption {
     type = lib.types.bool;
     default = false;
     description = "Enable the productive nvf editor configuration.";

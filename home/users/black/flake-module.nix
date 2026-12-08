@@ -11,6 +11,9 @@ in {
   # for hjem and homemanager hybrid this would also need a hjem line
   flake.modules.homeManager = {
     home-black = {
+      imports = [
+        modules.module-set
+      ];
       home.username = homeTarget.username;
       home.homeDirectory = homeTarget.homeDirectory;
       home.stateVersion = homeTarget.stateVersion;

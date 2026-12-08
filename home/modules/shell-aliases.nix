@@ -1,19 +1,16 @@
 { config, lib, ... }:
 let
   fish = config.homeMod.fish;
-in 
+in
 {
-  options.homeMod.customCommands.enable = lib.mkOption {
-    type = lib.mkEnableOption "Enable shared shell convenience commands.";
-  };
+  options.homeMod.shellAliases.enable =
+    lib.mkEnableOption "Enable shared shell convenience commands.";
 
-  config = lib.mkIf config.homeMod.customCommands.enable {
-    # placeholder for shared config
-  } // (lib.optionalAttrs  fish.enable {
-      programs.fish.shellAliases = {
-        ll = "ls -lah";
-        la = "ls -A";
-        lg = "lazygit";
-      };
-    });
-} 
+  config = lib.mkIf (config.homeMod.shellAliases.enable && fish.enable) {
+    programs.fish.shellAliases = {
+      ll = "ls -lah";
+      la = "ls -A";
+      lg = "lazygit";
+    };
+  };
+}

@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   modules = config.flake.modules.homeManager;
 in {
@@ -9,8 +9,11 @@ in {
     homeMod-git = ./git.nix;
     homeMod-home-manager = ./home-manager.nix;
     homeMod-hyprland = ./hyprland.nix;
+    homeMod-kitty = ./kitty.nix;
     homeMod-lazygit = ./lazygit.nix;
-    homeMod-nvf = ./nvf.nix;
+    homeMod-nvf = {
+      imports = [ inputs.nvf.homeModules.default ./nvf.nix ];
+    };
     homeMod-shell-aliases = ./shell-aliases.nix;
     homeMod-yazi = ./yazi.nix;
     homeMod-zoxide = ./zoxide.nix;
@@ -23,6 +26,7 @@ in {
         modules.homeMod-git
         modules.homeMod-home-manager
         modules.homeMod-hyprland
+        modules.homeMod-kitty
         modules.homeMod-lazygit
         modules.homeMod-nvf
         modules.homeMod-shell-aliases

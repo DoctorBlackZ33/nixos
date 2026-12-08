@@ -9,6 +9,7 @@ in
 
     shellIntegration = lib.mkOption {
       type = lib.types.bool;
+      default = true;
       example = "true";
       description = "Enables shell integration";
     };

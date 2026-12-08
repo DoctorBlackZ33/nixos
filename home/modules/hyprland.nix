@@ -56,9 +56,9 @@ in {
     /*
     lib.attrValues discards the submodule names and turns sections into {order; text;}
     that then is sorted by order and then by text in canonical order
-    lastly everything is concatinated with newlines and put into a hyprland.lua linked via hjem xdg.config.files syntax
+    lastly everything is concatinated with newlines and put into a hyprland.lua linked via Home Manager xdg.configFile
     */
-    xdg.config.files."hypr/hyprland.lua".text =
+    xdg.configFile."hypr/hyprland.lua".text =
       lib.concatMapStringsSep "\n\n" (s: s.text)
         (lib.sortOn (s: s.order) (lib.attrValues cfg.sections));
   };
