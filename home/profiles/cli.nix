@@ -7,7 +7,8 @@
   homeMod.lazygit.enable = true;
   homeMod.nh.enable = true;
   homeMod.nvf.enable = true;
+  homeMod.shellAliases.enable = true;
+  homeMod.tmux.enable = true;
   homeMod.yazi.enable = true;
   homeMod.zoxide.enable = true;
-  homeMod.shellAliases.enable = true;
 }

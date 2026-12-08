@@ -17,6 +17,7 @@ in {
       imports = [ inputs.nvf.homeModules.default ./nvf.nix ];
     };
     homeMod-shell-aliases = ./shell-aliases.nix;
+    homeMod-tmux = ./tmux.nix;
     homeMod-yazi = ./yazi.nix;
     homeMod-zoxide = ./zoxide.nix;
 
@@ -34,6 +35,7 @@ in {
         modules.homeMod-nh
         modules.homeMod-nvf
         modules.homeMod-shell-aliases
+        modules.homeMod-tmux
         modules.homeMod-yazi
         modules.homeMod-zoxide
       ];
